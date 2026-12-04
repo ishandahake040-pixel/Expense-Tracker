@@ -42,7 +42,7 @@ function displayTransactions() {
     const list = document.getElementById("transactionList");
 
     list.innerHTML = "";
-
+            
     transactions.forEach(function(transaction) {
 
         const row = document.createElement("tr");
