@@ -1,23 +1,20 @@
 
-// Array to store all transactions
+
 let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
 
-// Get the form
+
 const form = document.getElementById("expenseForm");
 
-// When user submits the form
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    // Collect all form values
     const title = document.getElementById("title").value;
     const amount = Number(document.getElementById("amount").value);
     const category = document.getElementById("category").value;
     const date = document.getElementById("date").value;
     const payment = document.getElementById("payment").value;
 
-    // Create a transaction object
     const transaction = {
         title: title,
         amount: amount,
@@ -26,21 +23,20 @@ form.addEventListener("submit", function(event) {
         payment: payment
     };
 
-    // Add transaction to array
+
     transactions.push(transaction);
 
-    // Save transactions
+    
     localStorage.setItem("transactions", JSON.stringify(transactions));
 
-    // Display transactions
+
     displayTransactions();
 
-    // Clear form
+    
     form.reset();
 
 });
 
-// Function to display transactions
 function displayTransactions() {
 
     const list = document.getElementById("transactionList");
@@ -73,5 +69,4 @@ function displayTransactions() {
 
 }
 
-// Display saved transactions when page loads
 displayTransactions();
